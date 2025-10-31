@@ -88,12 +88,12 @@ We are building the core infrastructure for agent-based market simulation. See [
 
 ### For Contributors
 
-- **[Quick Start Guide](QUICK_START.md)** - Get started contributing in 5 minutes ⭐ **START HERE**
-- **[Contribution Guide](CONTRIBUTION_GUIDE.md)** - Complete development workflow
-- **[Design Decisions Framework](DESIGN_DECISIONS.md)** - How we document decisions
-- **[DPE Template](DPE_TEMPLATE.md)** - Template for design documents
-- **[Architecture Specification](ARCHITECTURE_SPEC.md)** - System design and patterns
-- **[Tech Stack](TECH_STACK.md)** - Technology choices and rationale
+- **[Quick Start Guide](docs/guides/QUICK_START.md)** - Get started contributing in 5 minutes ⭐ **START HERE**
+- **[Contribution Guide](docs/process/CONTRIBUTION_GUIDE.md)** - Complete development workflow
+- **[Design Decisions Framework](docs/process/DESIGN_DECISIONS.md)** - How we document decisions
+- **[DPE Template](docs/templates/DPE_TEMPLATE.md)** - Template for design documents
+- **[Architecture Specification](docs/architecture/ARCHITECTURE_SPEC.md)** - System design and patterns
+- **[Tech Stack](docs/architecture/TECH_STACK.md)** - Technology choices and rationale
 - **[TODO](TODO.md)** - All project tasks organized by epic and user story
 
 ### Design-Plan-Execution (DPE) Process
@@ -107,7 +107,7 @@ Narket uses a structured DPE process to ensure quality and traceability:
 5. **Update** DPE for every commit (append-only)
 6. **Complete** all sections before PR
 
-See [QUICK_START.md](QUICK_START.md) for a condensed guide or [CONTRIBUTION_GUIDE.md](CONTRIBUTION_GUIDE.md) for complete details.
+See [QUICK_START.md](docs/guides/QUICK_START.md) for a condensed guide or [CONTRIBUTION_GUIDE.md](docs/process/CONTRIBUTION_GUIDE.md) for complete details.
 
 ## Architecture
 
@@ -131,7 +131,7 @@ Narket uses a hybrid Rust + Python architecture:
 - **Policies**: Decision-making rules (static, adaptive, learning)
 - **Simulation**: Orchestration layer managing time steps and interactions
 
-See [ARCHITECTURE_SPEC.md](ARCHITECTURE_SPEC.md) for detailed design.
+See [ARCHITECTURE_SPEC.md](docs/architecture/ARCHITECTURE_SPEC.md) for detailed design.
 
 ## Project Structure
 
@@ -169,9 +169,9 @@ We welcome contributions! Whether you're fixing bugs, adding features, or improv
 
 ### Getting Started
 
-1. **Read** [QUICK_START.md](QUICK_START.md) for a 5-minute overview
+1. **Read** [QUICK_START.md](docs/guides/QUICK_START.md) for a 5-minute overview
 2. **Pick** a task from [TODO.md](TODO.md)
-3. **Follow** the DPE process in [CONTRIBUTION_GUIDE.md](CONTRIBUTION_GUIDE.md)
+3. **Follow** the DPE process in [CONTRIBUTION_GUIDE.md](docs/process/CONTRIBUTION_GUIDE.md)
 4. **Submit** a pull request with complete documentation
 
 ### Contribution Process
@@ -187,7 +187,7 @@ All contributors (human and AI) follow the same structured process:
 7. Complete all DPE sections
 8. Open PR using DPE as source for description
 
-See [CONTRIBUTION_GUIDE.md](CONTRIBUTION_GUIDE.md) for complete details.
+See [CONTRIBUTION_GUIDE.md](docs/process/CONTRIBUTION_GUIDE.md) for complete details.
 
 ## Development
 

@@ -369,17 +369,17 @@ Focus on completing one task fully before starting another.
 
 ### For New Contributors
 
-1. Read [QUICK_START.md](QUICK_START.md)
-2. Pick task from [TODO.md](TODO.md)
+1. Read [QUICK_START.md](guides/QUICK_START.md)
+2. Pick task from [TODO.md](../TODO.md)
 3. Follow the workflow step by step
 4. Reference [dpe/DPE_EXAMPLE_*.md](dpe/DPE_EXAMPLE_E01_US1.2_T1.2.1_identifier-types.md) when unsure
 
 ### For Experienced Contributors
 
-1. Pick task from [TODO.md](TODO.md)
+1. Pick task from [TODO.md](../TODO.md)
 2. Run `./scripts/create_dpe.sh` to create DPE document
 3. Follow familiar DPE process
-4. Reference [CONTRIBUTION_GUIDE.md](CONTRIBUTION_GUIDE.md) as needed
+4. Reference [CONTRIBUTION_GUIDE.md](process/CONTRIBUTION_GUIDE.md) as needed
 
 ### For AI Contributors
 

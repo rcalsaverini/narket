@@ -70,7 +70,7 @@ uv run jupyter notebook examples/
 - Rust: `rand`, `serde`, `ordered-float`, `rayon`, `polars`
 - Python: `numpy`, `matplotlib`, `pandas`, `pytest`
 
-See [TECH_STACK.md](TECH_STACK.md) for detailed rationale.
+See [TECH_STACK.md](docs/architecture/TECH_STACK.md) for detailed rationale.
 
 ## Architecture
 
@@ -97,7 +97,7 @@ narket/
 - Action-outcome pattern for agent-market interaction
 - Builder pattern for complex object construction
 
-See [ARCHITECTURE_SPEC.md](ARCHITECTURE_SPEC.md) for detailed design.
+See [ARCHITECTURE_SPEC.md](docs/architecture/ARCHITECTURE_SPEC.md) for detailed design.
 
 ## Code Style
 
@@ -121,10 +121,10 @@ See [ARCHITECTURE_SPEC.md](ARCHITECTURE_SPEC.md) for detailed design.
 
 ### Quick Reference
 
-1. **Select Task** from `TODO.md`
+1. **Select Task** from [TODO.md](TODO.md)
 2. **Create Branch**: `feature/E{epic}-US{story}-T{task}-{description}`
 3. **Mark Task** as picked in `TODO.md`
-4. **Create DPE Document** using `DPE_TEMPLATE.md`
+4. **Create DPE Document** using [DPE_TEMPLATE.md](docs/templates/DPE_TEMPLATE.md)
 5. **Write Design Plan** before implementing
 6. **Commit Plan** as first commit
 7. **Implement** with frequent commits
@@ -191,11 +191,11 @@ Before opening PR:
 
 ## Resources
 
-- [CONTRIBUTION_GUIDE.md](CONTRIBUTION_GUIDE.md) - Complete contribution workflow
-- [DESIGN_DECISIONS.md](DESIGN_DECISIONS.md) - Design decision framework
-- [DPE_TEMPLATE.md](DPE_TEMPLATE.md) - Template for DPE documents
-- [ARCHITECTURE_SPEC.md](ARCHITECTURE_SPEC.md) - System architecture
-- [TECH_STACK.md](TECH_STACK.md) - Technology decisions
+- [CONTRIBUTION_GUIDE.md](docs/process/CONTRIBUTION_GUIDE.md) - Complete contribution workflow
+- [DESIGN_DECISIONS.md](docs/process/DESIGN_DECISIONS.md) - Design decision framework
+- [DPE_TEMPLATE.md](docs/templates/DPE_TEMPLATE.md) - Template for DPE documents
+- [ARCHITECTURE_SPEC.md](docs/architecture/ARCHITECTURE_SPEC.md) - System architecture
+- [TECH_STACK.md](docs/architecture/TECH_STACK.md) - Technology decisions
 - [TODO.md](TODO.md) - All project tasks
 
 ## For AI Contributors
@@ -204,27 +204,27 @@ Before opening PR:
 
 **BEFORE starting ANY task, you MUST read these documents in order:**
 
-1. **[QUICK_START.md](QUICK_START.md)** - 5-minute overview of the contribution process
-2. **[CONTRIBUTION_GUIDE.md](CONTRIBUTION_GUIDE.md)** - Complete development workflow
-3. **[DESIGN_DECISIONS.md](DESIGN_DECISIONS.md)** - Design decision framework and DPE process
-4. **[DPE_TEMPLATE.md](DPE_TEMPLATE.md)** - Structure for design documents
+1. **[QUICK_START.md](docs/guides/QUICK_START.md)** - 5-minute overview of the contribution process
+2. **[CONTRIBUTION_GUIDE.md](docs/process/CONTRIBUTION_GUIDE.md)** - Complete development workflow
+3. **[DESIGN_DECISIONS.md](docs/process/DESIGN_DECISIONS.md)** - Design decision framework and DPE process
+4. **[DPE_TEMPLATE.md](docs/templates/DPE_TEMPLATE.md)** - Structure for design documents
 5. **[dpe/DPE_EXAMPLE_*.md](dpe/DPE_EXAMPLE_E01_US1.2_T1.2.1_identifier-types.md)** - Complete example of a DPE document
-6. **[ARCHITECTURE_SPEC.md](ARCHITECTURE_SPEC.md)** - System architecture (relevant sections)
+6. **[ARCHITECTURE_SPEC.md](docs/architecture/ARCHITECTURE_SPEC.md)** - System architecture (relevant sections)
 7. **[TODO.md](TODO.md)** - Task you're working on and its context
 
 **Optional but recommended:**
-- [PROCESS_SUMMARY.md](PROCESS_SUMMARY.md) - High-level process overview
-- [DOCUMENTATION_INDEX.md](DOCUMENTATION_INDEX.md) - Complete documentation map
+- [PROCESS_SUMMARY.md](docs/process/PROCESS_SUMMARY.md) - High-level process overview
+- [DOCUMENTATION_INDEX.md](docs/DOCUMENTATION_INDEX.md) - Complete documentation map
 
 ### Step-by-Step Workflow
 
 When working on a task:
 
 1. **Read documentation** (see mandatory list above) - DO NOT SKIP THIS
-2. **Understand the task** from TODO.md - read full epic, user story, and task description
+2. **Understand the task** from [TODO.md](TODO.md) - read full epic, user story, and task description
 3. **Check dependencies** - ensure prerequisite tasks are complete
 4. **Review related code** - understand existing implementations
-5. **Create DPE document** using DPE_TEMPLATE.md - fill in all initial sections
+5. **Create DPE document** using [DPE_TEMPLATE.md](docs/templates/DPE_TEMPLATE.md) - fill in all initial sections
 6. **Write design section** with clear decisions, alternatives, and rationale
 7. **Commit the plan** before writing any code
 8. **Implement incrementally** with small, logical commits
@@ -241,8 +241,8 @@ When working on a task:
 4. **EXPLAIN EVERYTHING** - Document all assumptions, decisions, and alternatives
 5. **TEST EVERYTHING** - All code must have tests that pass
 6. **ONE TASK AT A TIME** - Complete fully before moving to next
-7. **FOLLOW THE TEMPLATE** - Use DPE_TEMPLATE.md structure exactly
-8. **REFERENCE EXAMPLE** - Look at dpe/DPE_EXAMPLE_*.md when unsure
+7. **FOLLOW THE TEMPLATE** - Use [DPE_TEMPLATE.md](docs/templates/DPE_TEMPLATE.md) structure exactly
+8. **REFERENCE EXAMPLE** - Look at [dpe/DPE_EXAMPLE_*.md](dpe/DPE_EXAMPLE_E01_US1.2_T1.2.1_identifier-types.md) when unsure
 
 ### Quality Checklist for AI Contributors
 
@@ -289,12 +289,12 @@ Before considering a task complete:
 ```bash
 # 1. READ DOCUMENTATION (MANDATORY)
 # Open and read:
-# - QUICK_START.md
-# - CONTRIBUTION_GUIDE.md  
-# - DESIGN_DECISIONS.md
-# - DPE_TEMPLATE.md
+# - docs/guides/QUICK_START.md
+# - docs/process/CONTRIBUTION_GUIDE.md  
+# - docs/process/DESIGN_DECISIONS.md
+# - docs/templates/DPE_TEMPLATE.md
 # - dpe/DPE_EXAMPLE_*.md
-# - ARCHITECTURE_SPEC.md (relevant sections)
+# - docs/architecture/ARCHITECTURE_SPEC.md (relevant sections)
 # - TODO.md (your task)
 
 # 2. UNDERSTAND TASK
@@ -306,7 +306,7 @@ Before considering a task complete:
 git checkout -b feature/E01-US1.2-T1.2.1-identifier-types
 
 # 4. CREATE DPE DOCUMENT
-cp DPE_TEMPLATE.md dpe/DPE_20251031_E01_US1.2_T1.2.1_identifier-types.md
+cp docs/templates/DPE_TEMPLATE.md dpe/DPE_20251031_E01_US1.2_T1.2.1_identifier-types.md
 
 # 5. WRITE DESIGN PLAN (before any code!)
 # Fill in all initial sections:

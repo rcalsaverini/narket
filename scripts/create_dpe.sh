@@ -23,8 +23,8 @@ print_warning() {
 }
 
 # Check if we're in the narket repository
-if [ ! -f "DPE_TEMPLATE.md" ]; then
-    print_error "DPE_TEMPLATE.md not found. Are you in the narket repository root?"
+if [ ! -f "docs/templates/DPE_TEMPLATE.md" ]; then
+    print_error "docs/templates/DPE_TEMPLATE.md not found. Are you in the narket repository root?"
     exit 1
 fi
 
@@ -61,7 +61,7 @@ if [ -f "$FILENAME" ]; then
 fi
 
 # Copy template
-cp DPE_TEMPLATE.md "$FILENAME"
+cp docs/templates/DPE_TEMPLATE.md "$FILENAME"
 
 # Replace placeholders in the file
 # This is a simple version - you might want to use sed or a more sophisticated tool
