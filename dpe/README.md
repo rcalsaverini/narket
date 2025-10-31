@@ -34,7 +34,7 @@ Files are automatically sorted by:
 ### For Contributors
 
 1. **Create** a DPE document when starting a new task
-2. **Use** the template from `../DPE_TEMPLATE.md`
+2. **Use** the template from [DPE_TEMPLATE.md](../docs/templates/DPE_TEMPLATE.md)
 3. **Update** the document with every commit
 4. **Complete** all sections before opening a PR
 
@@ -93,15 +93,15 @@ See existing DPE documents in this directory for examples of:
 
 ## Resources
 
-- [Contribution Guide](../CONTRIBUTION_GUIDE.md) - Full development workflow
-- [Design Decisions Framework](../DESIGN_DECISIONS.md) - Detailed DPE process
-- [DPE Template](../DPE_TEMPLATE.md) - Template for new documents
-- [Architecture Spec](../ARCHITECTURE_SPEC.md) - System architecture reference
+- [Contribution Guide](../docs/process/CONTRIBUTION_GUIDE.md) - Full development workflow
+- [Design Decisions Framework](../docs/process/DESIGN_DECISIONS.md) - Detailed DPE process
+- [DPE Template](../docs/templates/DPE_TEMPLATE.md) - Template for new documents
+- [Architecture Spec](../docs/architecture/ARCHITECTURE_SPEC.md) - System architecture reference
 
 ## Questions?
 
 If you have questions about the DPE process:
-1. Read the [Design Decisions Framework](../DESIGN_DECISIONS.md)
+1. Read the [Design Decisions Framework](../docs/process/DESIGN_DECISIONS.md)
 2. Review existing DPE documents for examples
 3. Open a discussion issue
 4. Ask project maintainers

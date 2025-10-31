@@ -198,7 +198,7 @@ git push -u origin feature/E01-US1.1-T1.1.1-rust-workspace
 
 ## Design-Plan-Execution (DPE) Process
 
-The DPE process is the core of our development workflow. See `DESIGN_DECISIONS.md` for detailed framework.
+The DPE process is the core of our development workflow. See [DESIGN_DECISIONS.md](DESIGN_DECISIONS.md) for detailed framework.
 
 ### Step 1: Create DPE Document
 
@@ -209,7 +209,7 @@ The DPE process is the core of our development workflow. See `DESIGN_DECISIONS.m
 touch dpe/DPE_20251031_E01_US1.1_T1.1.1_rust-workspace-init.md
 ```
 
-**Use the template** from `DPE_TEMPLATE.md` (copy the entire template).
+**Use the template** from [DPE_TEMPLATE.md](../templates/DPE_TEMPLATE.md) (copy the entire template).
 
 ### Step 2: Fill in Initial Sections
 
@@ -862,11 +862,11 @@ Continue with pro-rata matching, document tradeoffs in code comments
 
 ### Resources
 
-- **Architecture**: See `ARCHITECTURE_SPEC.md`
-- **Tech Stack**: See `TECH_STACK.md`
-- **Design Framework**: See `DESIGN_DECISIONS.md`
-- **DPE Template**: See `DPE_TEMPLATE.md`
-- **Tasks**: See `TODO.md`
+- **Architecture**: See [ARCHITECTURE_SPEC.md](../architecture/ARCHITECTURE_SPEC.md)
+- **Tech Stack**: See [TECH_STACK.md](../architecture/TECH_STACK.md)
+- **Design Framework**: See [DESIGN_DECISIONS.md](DESIGN_DECISIONS.md)
+- **DPE Template**: See [DPE_TEMPLATE.md](../templates/DPE_TEMPLATE.md)
+- **Tasks**: See [TODO.md](../../TODO.md)
 
 ### Contacts
 

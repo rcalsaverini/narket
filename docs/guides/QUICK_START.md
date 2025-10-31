@@ -1,6 +1,6 @@
 # Quick Start Guide for Contributors
 
-This is a condensed guide to get you started quickly. For complete details, see [CONTRIBUTION_GUIDE.md](CONTRIBUTION_GUIDE.md).
+This is a condensed guide to get you started quickly. For complete details, see [CONTRIBUTION_GUIDE.md](../process/CONTRIBUTION_GUIDE.md).
 
 ## Setup (5 minutes)
 
@@ -54,7 +54,7 @@ git push -u origin feature/E01-US1.1-T1.1.1-rust-workspace
 
 ```bash
 # Copy template
-cp DPE_TEMPLATE.md dpe/DPE_20251031_E01_US1.1_T1.1.1_rust-workspace-init.md
+cp docs/templates/DPE_TEMPLATE.md dpe/DPE_20251031_E01_US1.1_T1.1.1_rust-workspace-init.md
 
 # Fill in:
 # - Metadata (epic, story, task, date, your name)
@@ -277,11 +277,11 @@ A: Mark it as [B] in TODO.md, document the blocker in your DPE, and pick a diffe
 
 ## Resources
 
-- **Full Guide**: [CONTRIBUTION_GUIDE.md](CONTRIBUTION_GUIDE.md)
-- **DPE Framework**: [DESIGN_DECISIONS.md](DESIGN_DECISIONS.md)
-- **Template**: [DPE_TEMPLATE.md](DPE_TEMPLATE.md)
-- **Architecture**: [ARCHITECTURE_SPEC.md](ARCHITECTURE_SPEC.md)
-- **Tasks**: [TODO.md](TODO.md)
+- **Full Guide**: [CONTRIBUTION_GUIDE.md](../process/CONTRIBUTION_GUIDE.md)
+- **DPE Framework**: [DESIGN_DECISIONS.md](../process/DESIGN_DECISIONS.md)
+- **Template**: [DPE_TEMPLATE.md](../templates/DPE_TEMPLATE.md)
+- **Architecture**: [ARCHITECTURE_SPEC.md](../architecture/ARCHITECTURE_SPEC.md)
+- **Tasks**: [TODO.md](../../TODO.md)
 
 ## Getting Help
 

@@ -12,19 +12,19 @@ Narket uses a structured **Design-Plan-Execution (DPE)** process to ensure quali
 
 | Document | Purpose | When to Read |
 |----------|---------|--------------|
-| [README.md](README.md) | Project overview and quick start | First time visiting repo |
-| [TODO.md](TODO.md) | All tasks organized by epic/story | When picking work |
-| [ARCHITECTURE_SPEC.md](ARCHITECTURE_SPEC.md) | System design and patterns | Before designing features |
-| [TECH_STACK.md](TECH_STACK.md) | Technology choices and rationale | When making tech decisions |
+| [README.md](../../README.md) | Project overview and quick start | First time visiting repo |
+| [TODO.md](../../TODO.md) | All tasks organized by epic/story | When picking work |
+| [ARCHITECTURE_SPEC.md](../architecture/ARCHITECTURE_SPEC.md) | System design and patterns | Before designing features |
+| [TECH_STACK.md](../architecture/TECH_STACK.md) | Technology choices and rationale | When making tech decisions |
 
 ### 2. Contribution Process
 
 | Document | Purpose | When to Read |
 |----------|---------|--------------|
-| [QUICK_START.md](QUICK_START.md) | 5-minute guide to contributing | **Start here for new contributors** |
+| [QUICK_START.md](../guides/QUICK_START.md) | 5-minute guide to contributing | **Start here for new contributors** |
 | [CONTRIBUTION_GUIDE.md](CONTRIBUTION_GUIDE.md) | Complete development workflow | For detailed process understanding |
 | [DESIGN_DECISIONS.md](DESIGN_DECISIONS.md) | Design decision framework | When documenting design choices |
-| [DPE_TEMPLATE.md](DPE_TEMPLATE.md) | Template for DPE documents | When starting a new task |
+| [DPE_TEMPLATE.md](../templates/DPE_TEMPLATE.md) | Template for DPE documents | When starting a new task |
 
 ### 3. Examples & References
 
@@ -200,11 +200,11 @@ DPE: dpe/DPE_20251031_E01_US1.1_T1.1.1_rust-workspace-init.md
 
 ### Starting a New Task
 
-1. Read [QUICK_START.md](QUICK_START.md) if first time
-2. Open [TODO.md](TODO.md) and pick a task
+1. Read [QUICK_START.md](../guides/QUICK_START.md) if first time
+2. Open [TODO.md](../../TODO.md) and pick a task
 3. Mark task as picked and commit
 4. Create branch with naming convention
-5. Copy [DPE_TEMPLATE.md](DPE_TEMPLATE.md) to new DPE document
+5. Copy [DPE_TEMPLATE.md](../templates/DPE_TEMPLATE.md) to new DPE document
 6. Fill in metadata and design plan
 7. Commit the plan
 8. Start implementing
@@ -277,22 +277,22 @@ DPE: dpe/DPE_20251031_E01_US1.1_T1.1.1_rust-workspace-init.md
 ### New Contributors
 
 **Start here:**
-1. Read [README.md](README.md) for project overview
-2. Read [QUICK_START.md](QUICK_START.md) for process overview
+1. Read [README.md](../../README.md) for project overview
+2. Read [QUICK_START.md](../guides/QUICK_START.md) for process overview
 3. Look at [dpe/DPE_EXAMPLE_*.md](dpe/DPE_EXAMPLE_E01_US1.2_T1.2.1_identifier-types.md) for example
-4. Pick a simple task from [TODO.md](TODO.md)
-5. Follow [QUICK_START.md](QUICK_START.md) step by step
+4. Pick a simple task from [TODO.md](../../TODO.md)
+5. Follow [QUICK_START.md](../guides/QUICK_START.md) step by step
 
 ### Experienced Contributors
 
 **Your workflow:**
-1. Pick task from [TODO.md](TODO.md)
+1. Pick task from [TODO.md](../../TODO.md)
 2. Create branch and DPE document
 3. Implement following DPE process
 4. Open PR when complete
 
 **Reference as needed:**
-- [ARCHITECTURE_SPEC.md](ARCHITECTURE_SPEC.md) for design patterns
+- [ARCHITECTURE_SPEC.md](../architecture/ARCHITECTURE_SPEC.md) for design patterns
 - [DESIGN_DECISIONS.md](DESIGN_DECISIONS.md) for decision framework
 - [CONTRIBUTION_GUIDE.md](CONTRIBUTION_GUIDE.md) for process details
 
@@ -309,7 +309,7 @@ DPE: dpe/DPE_20251031_E01_US1.1_T1.1.1_rust-workspace-init.md
 **Key documents:**
 - [.cursorrules](.cursorrules) for AI-specific guidance
 - [CONTRIBUTION_GUIDE.md](CONTRIBUTION_GUIDE.md) for complete process
-- [DPE_TEMPLATE.md](DPE_TEMPLATE.md) for document structure
+- [DPE_TEMPLATE.md](../templates/DPE_TEMPLATE.md) for document structure
 
 ### Reviewers
 
@@ -325,7 +325,7 @@ DPE: dpe/DPE_20251031_E01_US1.1_T1.1.1_rust-workspace-init.md
 
 ### Questions About Process
 
-1. Check [QUICK_START.md](QUICK_START.md) for quick answers
+1. Check [QUICK_START.md](../guides/QUICK_START.md) for quick answers
 2. Read [CONTRIBUTION_GUIDE.md](CONTRIBUTION_GUIDE.md) for details
 3. Look at example DPE documents
 4. Open a GitHub Discussion
@@ -333,7 +333,7 @@ DPE: dpe/DPE_20251031_E01_US1.1_T1.1.1_rust-workspace-init.md
 
 ### Questions About Design
 
-1. Read [ARCHITECTURE_SPEC.md](ARCHITECTURE_SPEC.md)
+1. Read [ARCHITECTURE_SPEC.md](../architecture/ARCHITECTURE_SPEC.md)
 2. Review existing code
 3. Look at related DPE documents
 4. Open a GitHub Discussion
@@ -341,7 +341,7 @@ DPE: dpe/DPE_20251031_E01_US1.1_T1.1.1_rust-workspace-init.md
 
 ### Questions About Tasks
 
-1. Read task description in [TODO.md](TODO.md)
+1. Read task description in [TODO.md](../../TODO.md)
 2. Check dependencies
 3. Look at related tasks
 4. Open a GitHub Issue
