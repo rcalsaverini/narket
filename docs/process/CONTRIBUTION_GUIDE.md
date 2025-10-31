@@ -120,43 +120,52 @@ The Narket project follows a structured workflow to ensure quality and traceabil
 
 ### 1. Review Available Tasks
 
-All tasks are tracked in `TODO.md`, organized by:
-- **Epics**: Major project phases
+**All tasks are tracked in GitHub Issues:** https://github.com/rcalsaverini/narket/issues
+
+Tasks are organized by:
+- **Epics**: Major project phases (Epic 1-8)
 - **User Stories**: Feature-level requirements
 - **Tasks**: Specific, actionable work items
+
+**Note:** `TODO.md` has been deprecated. Use GitHub Issues for all task tracking.
 
 ### 2. Choose an Appropriate Task
 
 **Selection Criteria:**
-- Task is not already marked as picked or completed
+- Task is not already assigned to someone
+- No open PR is linked to the issue
 - You have the necessary skills and context
-- Task dependencies are satisfied
+- Task dependencies are satisfied (check "Dependencies" section in issue)
 - Task aligns with current project priorities
 
-**Task Status Indicators:**
-- `[ ]` - Available
-- `[P]` - Picked (in progress)
-- `[X]` - Completed
-- `[B]` - Blocked (waiting on dependencies)
+**Finding Tasks:**
+```bash
+# View all open issues
+gh issue list
 
-### 3. Mark Task as Picked
+# View issues by label
+gh issue list --label "epic-1"
 
-Edit `TODO.md` to mark your task:
-
-```markdown
-- [P] **Task 1.1.1**: Create Rust workspace structure
-  - Picked by: @your-username (2025-10-31)
-  - Branch: feature/E01-US1.1-T1.1.1-rust-workspace
+# View a specific issue
+gh issue view 2
 ```
 
-**Commit this change:**
-```bash
-git add TODO.md
-git commit -m "Mark Task 1.1.1 as picked
+### 3. Assign Task to Yourself
 
-Picked by: @your-username
-Branch: feature/E01-US1.1-T1.1.1-rust-workspace"
-git push origin main
+Assign the issue to yourself on GitHub:
+
+```bash
+# Using GitHub CLI
+gh issue edit 2 --add-assignee @me
+
+# Or on GitHub web interface
+# Click "Assignees" → Add yourself
+```
+
+**Important:** Always start from the `main` branch:
+```bash
+git checkout main
+git pull origin main
 ```
 
 ---
@@ -754,11 +763,10 @@ If you must work on multiple tasks:
 
 If you discover your task is blocked:
 
-1. **Update TODO.md:**
+1. **Comment on the GitHub Issue:**
 ```markdown
-- [B] **Task 2.1.2**: Implement order matching logic
-  - Blocked by: Task 2.1.1 (order book structure)
-  - Blocked since: 2025-10-31
+This task is blocked by #7 (order book structure).
+Pausing work until dependency is resolved.
 ```
 
 2. **Document in DPE:**
@@ -767,17 +775,23 @@ If you discover your task is blocked:
 
 **Date:** 2025-10-31
 **Issue:** Cannot implement matching logic without order book structure
-**Dependency:** Task 2.1.1 must be completed first
+**Dependency:** Issue #7 must be completed first
 **Action:** Pausing work on this task, will resume when dependency is resolved
 ```
 
 3. **Switch to another task or help with the blocking task**
 
-### Discovering Issues
+### Discovering Issues and New Work
 
-If you discover a bug or issue while working:
+If you discover a bug or new work while working:
 
-1. **Document in DPE:**
+1. **Create a GitHub Issue** for tracking:
+```bash
+gh issue create --title "Bug: Order book allows negative prices" \
+  --body "Discovered while working on #7. Need to add validation."
+```
+
+2. **Document in DPE:**
 ```markdown
 ## Issue Discovered
 
@@ -785,17 +799,45 @@ If you discover a bug or issue while working:
 **Description:** Order book allows negative prices
 **Impact:** Could cause invalid market states
 **Resolution:** Added validation in `add_order()` method
+**GitHub Issue:** Created #59 for tracking
 ```
 
-2. **Fix if within scope, otherwise create an issue:**
+3. **Fix if within scope, otherwise defer:**
+- **Within scope**: Fix it in your current PR, reference the issue
+- **Out of scope**: Create issue and move on
+
+### Unplanned Tasks
+
+Sometimes you need to do work that's not in the planned issues (bug fixes, documentation improvements, refactoring):
+
+**Process:**
+1. **Create a GitHub Issue** (if substantial):
+```bash
+gh issue create --title "[Unplanned] Improve error messages in market module" \
+  --body "Discovered need for better error context during development."
+```
+
+2. **Use unplanned naming scheme:**
+   - Branch: `feature/unplanned-{short-description}` or `fix/unplanned-{bug-description}`
+   - DPE: `DPE_YYYYMMDD_UNPLANNED_{short-description}.md`
+
+3. **Follow normal DPE process** - even unplanned work needs documentation
+
+4. **In DPE metadata:**
 ```markdown
-## Issue Discovered (Out of Scope)
-
-**Date:** 2025-10-31
-**Description:** Market observables could be more efficient with caching
-**Impact:** Performance degradation with many agents
-**Action:** Created issue #123 for future optimization
+| **Epic** | Unplanned: Bug Fix / Documentation / Refactoring |
+| **User Story** | N/A - Unplanned task |
+| **Task** | [Brief description] |
 ```
+
+5. **Open PR** with reference to issue (if created) or explanation of why unplanned
+
+**When to use unplanned process:**
+- Bug fixes discovered during development
+- Documentation improvements
+- Process improvements
+- Refactoring not in original plan
+- Small improvements
 
 ### Deviating from Plan
 

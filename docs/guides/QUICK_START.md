@@ -25,29 +25,39 @@ cd narket-core && cargo build && cargo test
 
 ## Contribution Workflow (The DPE Process)
 
+### Step 0: Always Start from Main
+
+```bash
+# ALWAYS start from main branch
+git checkout main
+git pull origin main
+```
+
 ### Step 1: Pick a Task (2 minutes)
 
 ```bash
-# Open TODO.md and find an available task
-# Look for: - [ ] **Task X.Y.Z**: Description
+# View available tasks on GitHub
+gh issue list
 
-# Mark it as picked
-# Change: - [ ] to - [P]
-# Add: Picked by: @your-name (2025-10-31)
-#      Branch: feature/E01-US1.1-T1.1.1-description
+# View a specific task
+gh issue view 2
 
-# Commit the change
-git add TODO.md
-git commit -m "Mark Task 1.1.1 as picked"
-git push origin main
+# Assign yourself to the task
+gh issue edit 2 --add-assignee @me
+
+# Or use GitHub web interface:
+# https://github.com/rcalsaverini/narket/issues
 ```
+
+**Note:** TODO.md has been deprecated. All tasks are now in GitHub Issues.
 
 ### Step 2: Create Branch (1 minute)
 
 ```bash
 # Create branch with naming convention
 git checkout -b feature/E01-US1.1-T1.1.1-rust-workspace
-git push -u origin feature/E01-US1.1-T1.1.1-rust-workspace
+
+# Git will auto-setup remote on first push (configured)
 ```
 
 ### Step 3: Create DPE Document (5 minutes)
@@ -130,13 +140,26 @@ Before opening PR, complete these DPE sections:
 # Push final changes
 git push
 
-# Open PR on GitHub/GitLab
+# Open PR using GitHub CLI
+gh pr create --base main --title "[1.1.1] Your task title" \
+  --body "$(cat dpe/your-dpe-file.md | grep -A 50 '## Summary')"
+
+# Or manually on GitHub web interface
 # Use DPE document to write PR description:
 # - Copy Summary from DPE
 # - Copy Design Approach
 # - Copy key changes from Implementation Log
 # - Copy Testing results
 # - Note any deviations
+# - Link to issue: "Closes #2"
+```
+
+### Step 7: After Merge - Create New Issues
+
+```bash
+# If you discovered new work during development:
+gh issue create --title "[Epic X] New task discovered" \
+  --body "Description of new work needed..."
 ```
 
 ## DPE Document Structure
