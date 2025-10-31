@@ -1,0 +1,334 @@
+# Agent Development Guide
+
+## Commands
+
+**Setup:**
+```bash
+# Rust development
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+rustup component add clippy rustfmt
+
+# Python development
+curl -LsSf https://astral.sh/uv/install.sh | sh
+uv tool install maturin
+```
+
+**Build:**
+```bash
+# Rust core
+cd narket-core && cargo build
+
+# Python bindings
+cd narket-py && maturin develop
+```
+
+**Lint:**
+```bash
+# Rust
+cargo clippy -- -D warnings
+cargo fmt --check
+
+# Python
+uv run black python/
+uv run flake8 python/
+uv run mypy python/
+```
+
+**Test:**
+```bash
+# Rust
+cargo test
+
+# Python
+uv run pytest
+
+# With coverage
+cargo tarpaulin --out Html
+uv run pytest --cov=narket --cov-report=html
+```
+
+**Dev Server:**
+```bash
+# For Jupyter notebooks
+uv run jupyter notebook examples/
+```
+
+## Tech Stack
+
+**Core Simulation Engine:** Rust
+- Fast, type-safe agent-based modeling
+- Zero-cost abstractions for performance
+- Fearless concurrency for parallel simulations
+
+**Interface & Visualization:** Python
+- PyO3 bindings via maturin
+- matplotlib/plotly for visualization
+- pandas/polars for data analysis
+- Jupyter notebooks for research
+
+**Key Libraries:**
+- Rust: `rand`, `serde`, `ordered-float`, `rayon`, `polars`
+- Python: `numpy`, `matplotlib`, `pandas`, `pytest`
+
+See [TECH_STACK.md](TECH_STACK.md) for detailed rationale.
+
+## Architecture
+
+**Module Structure:**
+```
+narket/
+├── narket-core/          # Rust simulation engine
+│   ├── src/
+│   │   ├── agent/       # Agent traits and implementations
+│   │   ├── market/      # Market mechanisms
+│   │   ├── policy/      # Decision-making policies
+│   │   ├── simulation/  # Orchestration and scheduling
+│   │   └── types/       # Core type definitions
+│   └── Cargo.toml
+├── narket-py/           # Python bindings
+│   ├── src/lib.rs       # PyO3 bindings
+│   └── python/narket/   # Python package
+└── examples/            # Example simulations
+```
+
+**Key Patterns:**
+- Trait-based extensibility for agents, markets, and policies
+- Clear separation of private state (hidden) and public observables
+- Action-outcome pattern for agent-market interaction
+- Builder pattern for complex object construction
+
+See [ARCHITECTURE_SPEC.md](ARCHITECTURE_SPEC.md) for detailed design.
+
+## Code Style
+
+**Rust:**
+- Follow `rustfmt` formatting
+- Pass `clippy` lints with `-D warnings`
+- Document all public APIs with doc comments
+- Use newtype pattern for type safety
+- Prefer `Result<T, E>` over panics
+
+**Python:**
+- Follow PEP 8 style guide
+- Use type hints for all function signatures
+- Write docstrings for all public functions
+- Use pytest for testing
+- Format with `black`
+
+## Contribution Workflow
+
+**IMPORTANT:** All contributors (human and AI) must follow the Design-Plan-Execution (DPE) process.
+
+### Quick Reference
+
+1. **Select Task** from `TODO.md`
+2. **Create Branch**: `feature/E{epic}-US{story}-T{task}-{description}`
+3. **Mark Task** as picked in `TODO.md`
+4. **Create DPE Document** using `DPE_TEMPLATE.md`
+5. **Write Design Plan** before implementing
+6. **Commit Plan** as first commit
+7. **Implement** with frequent commits
+8. **Update DPE** for every commit (append-only)
+9. **Complete DPE** with outcomes and lessons learned
+10. **Open PR** using DPE as source for description
+
+### DPE Document Naming
+
+```
+dpe/DPE_YYYYMMDD_E{epic}_US{story}_T{task}_{short-description}.md
+```
+
+Example: `dpe/DPE_20251031_E01_US1.1_T1.1.1_rust-workspace-init.md`
+
+### Commit Format
+
+```
+[Epic.Story.Task] Brief description
+
+Detailed explanation of changes.
+
+DPE: dpe/DPE_YYYYMMDD_E{epic}_US{story}_T{task}_{description}.md
+```
+
+### DPE Log Entry Format
+
+For each commit, add to DPE document:
+
+```markdown
+### [YYYY-MM-DD HH:MM] - Commit Title
+
+**Changes Made:**
+- Specific change 1
+- Specific change 2
+
+**Rationale:**
+Why these changes were necessary.
+
+**Testing:**
+- Test results
+
+**Commit Hash:** `abc1234`
+```
+
+### Rules
+
+1. **No commit without DPE update** - Every commit must have a corresponding DPE log entry
+2. **Design before code** - Write design plan before implementing
+3. **Append-only DPE** - Never delete content, only add
+4. **Document decisions** - Explain why, not just what
+5. **Test everything** - All code must have tests
+6. **One task at a time** - Focus on completing one task fully
+
+### Quality Checklist
+
+Before opening PR:
+- [ ] All commits have DPE log entries
+- [ ] DPE document is complete
+- [ ] All tests pass
+- [ ] Code is formatted and linted
+- [ ] Documentation is updated
+- [ ] No debugging code remains
+
+## Resources
+
+- [CONTRIBUTION_GUIDE.md](CONTRIBUTION_GUIDE.md) - Complete contribution workflow
+- [DESIGN_DECISIONS.md](DESIGN_DECISIONS.md) - Design decision framework
+- [DPE_TEMPLATE.md](DPE_TEMPLATE.md) - Template for DPE documents
+- [ARCHITECTURE_SPEC.md](ARCHITECTURE_SPEC.md) - System architecture
+- [TECH_STACK.md](TECH_STACK.md) - Technology decisions
+- [TODO.md](TODO.md) - All project tasks
+
+## For AI Contributors
+
+### MANDATORY: Read Documentation Before Starting
+
+**BEFORE starting ANY task, you MUST read these documents in order:**
+
+1. **[QUICK_START.md](QUICK_START.md)** - 5-minute overview of the contribution process
+2. **[CONTRIBUTION_GUIDE.md](CONTRIBUTION_GUIDE.md)** - Complete development workflow
+3. **[DESIGN_DECISIONS.md](DESIGN_DECISIONS.md)** - Design decision framework and DPE process
+4. **[DPE_TEMPLATE.md](DPE_TEMPLATE.md)** - Structure for design documents
+5. **[dpe/DPE_EXAMPLE_*.md](dpe/DPE_EXAMPLE_E01_US1.2_T1.2.1_identifier-types.md)** - Complete example of a DPE document
+6. **[ARCHITECTURE_SPEC.md](ARCHITECTURE_SPEC.md)** - System architecture (relevant sections)
+7. **[TODO.md](TODO.md)** - Task you're working on and its context
+
+**Optional but recommended:**
+- [PROCESS_SUMMARY.md](PROCESS_SUMMARY.md) - High-level process overview
+- [DOCUMENTATION_INDEX.md](DOCUMENTATION_INDEX.md) - Complete documentation map
+
+### Step-by-Step Workflow
+
+When working on a task:
+
+1. **Read documentation** (see mandatory list above) - DO NOT SKIP THIS
+2. **Understand the task** from TODO.md - read full epic, user story, and task description
+3. **Check dependencies** - ensure prerequisite tasks are complete
+4. **Review related code** - understand existing implementations
+5. **Create DPE document** using DPE_TEMPLATE.md - fill in all initial sections
+6. **Write design section** with clear decisions, alternatives, and rationale
+7. **Commit the plan** before writing any code
+8. **Implement incrementally** with small, logical commits
+9. **Update DPE after EVERY commit** with detailed log entry (append-only)
+10. **Test thoroughly** at each step - no untested commits
+11. **Complete all DPE sections** before opening PR (outcomes, lessons learned)
+12. **Use DPE to write PR description** - it's your source of truth
+
+### Critical Rules for AI Contributors
+
+1. **NO CODE WITHOUT DPE** - Every commit must have a DPE document and log entry
+2. **DESIGN FIRST** - Write design plan before implementation, always
+3. **APPEND-ONLY DPE** - Never delete content, only add. Mark superseded info with updates
+4. **EXPLAIN EVERYTHING** - Document all assumptions, decisions, and alternatives
+5. **TEST EVERYTHING** - All code must have tests that pass
+6. **ONE TASK AT A TIME** - Complete fully before moving to next
+7. **FOLLOW THE TEMPLATE** - Use DPE_TEMPLATE.md structure exactly
+8. **REFERENCE EXAMPLE** - Look at dpe/DPE_EXAMPLE_*.md when unsure
+
+### Quality Checklist for AI Contributors
+
+Before considering a task complete:
+
+- [ ] Read all mandatory documentation
+- [ ] DPE document created from template
+- [ ] Design plan written before code
+- [ ] All design decisions documented with rationale
+- [ ] At least one alternative considered for each decision
+- [ ] Every commit has corresponding DPE log entry
+- [ ] All log entries include: changes, rationale, testing, commit hash
+- [ ] All code has tests and tests pass
+- [ ] Code is formatted and linted
+- [ ] No debugging code or commented-out code
+- [ ] Outcomes section complete
+- [ ] Lessons learned documented
+- [ ] PR description written from DPE content
+
+### Common Mistakes to Avoid
+
+❌ **DON'T:**
+- Skip reading the documentation
+- Start coding before writing design plan
+- Make commits without updating DPE
+- Delete or modify previous DPE entries
+- Write vague design decisions without rationale
+- Ignore alternatives ("only one way to do it")
+- Leave testing for later
+- Submit incomplete DPE documents
+
+✅ **DO:**
+- Read documentation thoroughly first
+- Write comprehensive design plans
+- Update DPE with every commit
+- Append new information, mark superseded content
+- Explain WHY for every decision
+- Consider and document multiple approaches
+- Test incrementally as you implement
+- Complete all DPE sections before PR
+
+### Example: Starting a New Task
+
+```bash
+# 1. READ DOCUMENTATION (MANDATORY)
+# Open and read:
+# - QUICK_START.md
+# - CONTRIBUTION_GUIDE.md  
+# - DESIGN_DECISIONS.md
+# - DPE_TEMPLATE.md
+# - dpe/DPE_EXAMPLE_*.md
+# - ARCHITECTURE_SPEC.md (relevant sections)
+# - TODO.md (your task)
+
+# 2. UNDERSTAND TASK
+# Read full context: Epic → User Story → Task
+# Check dependencies and prerequisites
+# Review related code if any exists
+
+# 3. CREATE BRANCH
+git checkout -b feature/E01-US1.2-T1.2.1-identifier-types
+
+# 4. CREATE DPE DOCUMENT
+cp DPE_TEMPLATE.md dpe/DPE_20251031_E01_US1.2_T1.2.1_identifier-types.md
+
+# 5. WRITE DESIGN PLAN (before any code!)
+# Fill in all initial sections:
+# - Metadata
+# - Task Description  
+# - Design Plan with decisions and alternatives
+# - Testing Strategy
+
+# 6. COMMIT THE PLAN
+git add dpe/DPE_20251031_E01_US1.2_T1.2.1_identifier-types.md
+git commit -m "[1.2.1] Initial design plan for identifier types
+
+DPE: dpe/DPE_20251031_E01_US1.2_T1.2.1_identifier-types.md"
+
+# 7. NOW start implementing...
+```
+
+**Remember:** DPE documents are your memory, communication tool, and proof of thoughtful design. Make them comprehensive, clear, and complete. The time spent on documentation pays off in better code, easier reviews, and preserved knowledge.
+
+## Project Status
+
+Currently in **Phase 1: Foundation** - Building core infrastructure for agent-based market simulation.
+
+See [TODO.md](TODO.md) for detailed task breakdown and progress tracking.
+

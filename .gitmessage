@@ -1,0 +1,17 @@
+# [Epic.Story.Task] Brief description (50 chars or less)
+
+# Detailed explanation of what changed and why.
+# Wrap at 72 characters.
+#
+# - Bullet points for multiple changes
+# - Each point should be specific
+# - Reference any issues or discussions
+
+# DPE: dpe/DPE_YYYYMMDD_E{epic}_US{story}_T{task}_{description}.md
+
+# Remember:
+# - Every commit must reference a DPE document
+# - Update DPE log before committing
+# - Test before committing
+# - Keep commits small and focused
+
