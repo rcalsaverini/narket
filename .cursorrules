@@ -210,39 +210,69 @@ Before opening PR:
 4. **[DPE_TEMPLATE.md](docs/templates/DPE_TEMPLATE.md)** - Structure for design documents
 5. **[dpe/DPE_EXAMPLE_*.md](dpe/DPE_EXAMPLE_E01_US1.2_T1.2.1_identifier-types.md)** - Complete example of a DPE document
 6. **[ARCHITECTURE_SPEC.md](docs/architecture/ARCHITECTURE_SPEC.md)** - System architecture (relevant sections)
-7. **[TODO.md](TODO.md)** - Task you're working on and its context
+7. **[GitHub Issues](https://github.com/rcalsaverini/narket/issues)** - Task you're working on and its context
 
 **Optional but recommended:**
 - [PROCESS_SUMMARY.md](docs/process/PROCESS_SUMMARY.md) - High-level process overview
 - [DOCUMENTATION_INDEX.md](docs/DOCUMENTATION_INDEX.md) - Complete documentation map
 
+**Note:** TODO.md has been deprecated. All tasks are now tracked in GitHub Issues.
+
 ### Step-by-Step Workflow
 
 When working on a task:
 
-1. **Read documentation** (see mandatory list above) - DO NOT SKIP THIS
-2. **Understand the task** from [TODO.md](TODO.md) - read full epic, user story, and task description
-3. **Check dependencies** - ensure prerequisite tasks are complete
-4. **Review related code** - understand existing implementations
-5. **Create DPE document** using [DPE_TEMPLATE.md](docs/templates/DPE_TEMPLATE.md) - fill in all initial sections
-6. **Write design section** with clear decisions, alternatives, and rationale
-7. **Commit the plan** before writing any code
-8. **Implement incrementally** with small, logical commits
-9. **Update DPE after EVERY commit** with detailed log entry (append-only)
-10. **Test thoroughly** at each step - no untested commits
-11. **Complete all DPE sections** before opening PR (outcomes, lessons learned)
-12. **Use DPE to write PR description** - it's your source of truth
+1. **ALWAYS START FROM MAIN** - Ensure you're on the latest `main` branch before starting
+2. **Read documentation** (see mandatory list above) - DO NOT SKIP THIS
+3. **Find task in GitHub Issues** - Check https://github.com/rcalsaverini/narket/issues for your task
+4. **Understand the task** - Read full epic, user story, and task description from the issue
+5. **Check dependencies** - Ensure prerequisite tasks are complete (check linked issues)
+6. **Create feature branch** from `main` - Use naming: `feature/E{epic}-US{story}-T{task}-{description}` or `feature/unplanned-{description}`
+7. **Review related code** - Understand existing implementations
+8. **Create DPE document** using [DPE_TEMPLATE.md](docs/templates/DPE_TEMPLATE.md) - fill in all initial sections
+9. **Write design section** with clear decisions, alternatives, and rationale
+10. **Commit the plan** before writing any code
+11. **Implement incrementally** with small, logical commits
+12. **Update DPE after EVERY commit** with detailed log entry (append-only)
+13. **Test thoroughly** at each step - no untested commits
+14. **Complete all DPE sections** before opening PR (outcomes, lessons learned)
+15. **Open PR against main** - Use DPE to write PR description, link to issue with "Closes #N"
+16. **After merge, create new issues** if new work is discovered
+
+### Handling Unplanned Tasks
+
+Sometimes you'll discover work that's not in the GitHub Issues (bugs, refactoring, documentation improvements):
+
+**Process for Unplanned Tasks:**
+1. **Create a GitHub Issue first** (if it's substantial work that should be tracked)
+2. **Use unplanned naming scheme:**
+   - Branch: `feature/unplanned-{short-description}` or `fix/unplanned-{short-description}`
+   - DPE: `DPE_YYYYMMDD_UNPLANNED_{short-description}.md`
+3. **Follow the same DPE process** - even small tasks need documentation
+4. **In DPE metadata, mark as "Unplanned"** in Epic field
+5. **Open PR with "Closes #N"** if you created an issue, or explain why it's unplanned
+6. **After merge, consider creating follow-up issues** if the work reveals larger tasks
+
+**When to use unplanned process:**
+- Bug fixes discovered during development
+- Documentation improvements
+- Process improvements (like this task!)
+- Refactoring not in original plan
+- Small improvements that don't warrant pre-planning
 
 ### Critical Rules for AI Contributors
 
-1. **NO CODE WITHOUT DPE** - Every commit must have a DPE document and log entry
-2. **DESIGN FIRST** - Write design plan before implementation, always
-3. **APPEND-ONLY DPE** - Never delete content, only add. Mark superseded info with updates
-4. **EXPLAIN EVERYTHING** - Document all assumptions, decisions, and alternatives
-5. **TEST EVERYTHING** - All code must have tests that pass
-6. **ONE TASK AT A TIME** - Complete fully before moving to next
-7. **FOLLOW THE TEMPLATE** - Use [DPE_TEMPLATE.md](docs/templates/DPE_TEMPLATE.md) structure exactly
-8. **REFERENCE EXAMPLE** - Look at [dpe/DPE_EXAMPLE_*.md](dpe/DPE_EXAMPLE_E01_US1.2_T1.2.1_identifier-types.md) when unsure
+1. **ALWAYS START FROM MAIN** - Never branch from feature branches
+2. **ALWAYS END WITH PR** - Never commit directly to main
+3. **NO CODE WITHOUT DPE** - Every commit must have a DPE document and log entry
+4. **DESIGN FIRST** - Write design plan before implementation, always
+5. **APPEND-ONLY DPE** - Never delete content, only add. Mark superseded info with updates
+6. **EXPLAIN EVERYTHING** - Document all assumptions, decisions, and alternatives
+7. **TEST EVERYTHING** - All code must have tests that pass
+8. **ONE TASK AT A TIME** - Complete fully before moving to next
+9. **FOLLOW THE TEMPLATE** - Use [DPE_TEMPLATE.md](docs/templates/DPE_TEMPLATE.md) structure exactly
+10. **REFERENCE EXAMPLE** - Look at [dpe/DPE_EXAMPLE_*.md](dpe/DPE_EXAMPLE_E01_US1.2_T1.2.1_identifier-types.md) when unsure
+11. **CREATE ISSUES FOR NEW WORK** - If you discover new tasks, create GitHub Issues
 
 ### Quality Checklist for AI Contributors
 
