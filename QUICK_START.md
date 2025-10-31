@@ -13,11 +13,11 @@ cd narket
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 rustup component add clippy rustfmt
 
-# Install uv (fast Python package installer)
+# Install uv (fast Python package manager)
 curl -LsSf https://astral.sh/uv/install.sh | sh
 
-# Install Python tools
-uv pip install maturin pytest black
+# Install maturin
+uv tool install maturin
 
 # Build and test
 cd narket-core && cargo build && cargo test

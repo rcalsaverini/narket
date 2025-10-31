@@ -225,9 +225,9 @@ cargo fmt                      # Format
 
 # Python
 maturin develop               # Build and install locally
-pytest                        # Test
-black python/                 # Format
-mypy python/                  # Type check
+uv run pytest                 # Test
+uv run black python/          # Format
+uv run mypy python/           # Type check
 ```
 
 ## Roadmap
