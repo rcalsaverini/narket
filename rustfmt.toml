@@ -1,0 +1,18 @@
+# Rust Formatting Configuration
+# See https://rust-lang.github.io/rustfmt/ for all options
+# 
+# Note: Only stable features are enabled. For unstable features,
+# create a rustfmt-nightly.toml and use `cargo +nightly fmt`
+
+# Rust Edition
+edition = "2021"
+
+# Line width
+max_width = 100
+
+# Formatting style
+use_small_heuristics = "Default"
+
+# Miscellaneous
+newline_style = "Unix"
+

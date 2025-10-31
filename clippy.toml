@@ -1,0 +1,11 @@
+# Clippy Linting Configuration
+# See https://doc.rust-lang.org/clippy/lint_configuration.html for all options
+
+# Cognitive complexity threshold
+# Functions with higher complexity will trigger a warning
+cognitive-complexity-threshold = 30
+
+# Documentation requirements
+# Set to false initially; will enable when API stabilizes
+missing-docs-in-crate-items = false
+
