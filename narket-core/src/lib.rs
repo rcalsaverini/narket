@@ -24,15 +24,15 @@
 //!
 //! # Example
 //!
-//! ```rust,ignore
-//! // Example will be added as modules are implemented
+//! ```text
+//! Example will be added as modules are implemented
 //! ```
 
 #![warn(missing_docs)]
 #![warn(clippy::all)]
 
-// Module declarations will be added in subsequent tasks
-// pub mod types;
-// pub mod agent;
-// pub mod market;
-// pub mod simulation;
+// Core modules
+pub mod agent;
+pub mod market;
+pub mod simulation;
+pub mod types;
