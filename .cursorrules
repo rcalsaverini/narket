@@ -200,6 +200,25 @@ Before opening PR:
 
 ## For AI Contributors
 
+### Finding Available Tasks
+
+**Use GitHub CLI to query tasks:**
+
+```bash
+# List all open issues
+gh issue list --repo rcalsaverini/narket --state open --limit 100
+
+# Check which tasks have PRs (in progress or completed)
+gh pr list --repo rcalsaverini/narket --state all --limit 100
+
+# View details of a specific issue
+gh issue view <issue-number> --repo rcalsaverini/narket
+```
+
+**Next available task:** The lowest-numbered issue without an associated PR is typically the next task to work on. Tasks are ordered by dependency, so start from the lowest number.
+
+**Note:** TODO.md has been deprecated. All tasks are now tracked in GitHub Issues.
+
 ### MANDATORY: Read Documentation Before Starting
 
 **BEFORE starting ANY task, you MUST read these documents in order:**
@@ -216,28 +235,27 @@ Before opening PR:
 - [PROCESS_SUMMARY.md](docs/process/PROCESS_SUMMARY.md) - High-level process overview
 - [DOCUMENTATION_INDEX.md](docs/DOCUMENTATION_INDEX.md) - Complete documentation map
 
-**Note:** TODO.md has been deprecated. All tasks are now tracked in GitHub Issues.
-
 ### Step-by-Step Workflow
 
 When working on a task:
 
 1. **ALWAYS START FROM MAIN** - Ensure you're on the latest `main` branch before starting
 2. **Read documentation** (see mandatory list above) - DO NOT SKIP THIS
-3. **Find task in GitHub Issues** - Check https://github.com/rcalsaverini/narket/issues for your task
-4. **Understand the task** - Read full epic, user story, and task description from the issue
-5. **Check dependencies** - Ensure prerequisite tasks are complete (check linked issues)
-6. **Create feature branch** from `main` - Use naming: `feature/E{epic}-US{story}-T{task}-{description}` or `feature/unplanned-{description}`
-7. **Review related code** - Understand existing implementations
-8. **Create DPE document** using [DPE_TEMPLATE.md](docs/templates/DPE_TEMPLATE.md) - fill in all initial sections
-9. **Write design section** with clear decisions, alternatives, and rationale
-10. **Commit the plan** before writing any code
-11. **Implement incrementally** with small, logical commits
-12. **Update DPE after EVERY commit** with detailed log entry (append-only)
-13. **Test thoroughly** at each step - no untested commits
-14. **Complete all DPE sections** before opening PR (outcomes, lessons learned)
-15. **Open PR against main** - Use DPE to write PR description, link to issue with "Closes #N"
-16. **After merge, create new issues** if new work is discovered
+3. **Find task in GitHub Issues** - Use `gh issue list --repo rcalsaverini/narket --state open --limit 100` to see all available tasks
+4. **View task details** - Use `gh issue view <issue-number> --repo rcalsaverini/narket` to read the full task description
+5. **Understand the task** - Read full epic, user story, and task description from the issue
+6. **Check dependencies** - Ensure prerequisite tasks are complete (check linked issues)
+7. **Create feature branch** from `main` - Use naming: `feature/E{epic}-US{story}-T{task}-{description}` or `feature/unplanned-{description}`
+8. **Review related code** - Understand existing implementations
+9. **Create DPE document** using [DPE_TEMPLATE.md](docs/templates/DPE_TEMPLATE.md) - fill in all initial sections
+10. **Write design section** with clear decisions, alternatives, and rationale
+11. **Commit the plan** before writing any code
+12. **Implement incrementally** with small, logical commits
+13. **Update DPE after EVERY commit** with detailed log entry (append-only)
+14. **Test thoroughly** at each step - no untested commits
+15. **Complete all DPE sections** before opening PR (outcomes, lessons learned)
+16. **Open PR against main** - Use DPE to write PR description, link to issue with "Closes #N"
+17. **After merge, create new issues** if new work is discovered
 
 ### Handling Unplanned Tasks
 
@@ -317,7 +335,14 @@ Before considering a task complete:
 ### Example: Starting a New Task
 
 ```bash
-# 1. READ DOCUMENTATION (MANDATORY)
+# 1. FIND AVAILABLE TASKS
+gh issue list --repo rcalsaverini/narket --state open --limit 100
+gh pr list --repo rcalsaverini/narket --state all --limit 100
+
+# 2. VIEW TASK DETAILS
+gh issue view 4 --repo rcalsaverini/narket
+
+# 3. READ DOCUMENTATION (MANDATORY)
 # Open and read:
 # - docs/guides/QUICK_START.md
 # - docs/process/CONTRIBUTION_GUIDE.md  
@@ -325,33 +350,32 @@ Before considering a task complete:
 # - docs/templates/DPE_TEMPLATE.md
 # - dpe/DPE_EXAMPLE_*.md
 # - docs/architecture/ARCHITECTURE_SPEC.md (relevant sections)
-# - TODO.md (your task)
 
-# 2. UNDERSTAND TASK
+# 4. UNDERSTAND TASK
 # Read full context: Epic → User Story → Task
 # Check dependencies and prerequisites
 # Review related code if any exists
 
-# 3. CREATE BRANCH
+# 5. CREATE BRANCH
 git checkout -b feature/E01-US1.2-T1.2.1-identifier-types
 
-# 4. CREATE DPE DOCUMENT
+# 6. CREATE DPE DOCUMENT
 cp docs/templates/DPE_TEMPLATE.md dpe/DPE_20251031_E01_US1.2_T1.2.1_identifier-types.md
 
-# 5. WRITE DESIGN PLAN (before any code!)
+# 7. WRITE DESIGN PLAN (before any code!)
 # Fill in all initial sections:
 # - Metadata
 # - Task Description  
 # - Design Plan with decisions and alternatives
 # - Testing Strategy
 
-# 6. COMMIT THE PLAN
+# 8. COMMIT THE PLAN
 git add dpe/DPE_20251031_E01_US1.2_T1.2.1_identifier-types.md
 git commit -m "[1.2.1] Initial design plan for identifier types
 
 DPE: dpe/DPE_20251031_E01_US1.2_T1.2.1_identifier-types.md"
 
-# 7. NOW start implementing...
+# 9. NOW start implementing...
 ```
 
 **Remember:** DPE documents are your memory, communication tool, and proof of thoughtful design. Make them comprehensive, clear, and complete. The time spent on documentation pays off in better code, easier reviews, and preserved knowledge.
