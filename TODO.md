@@ -9,11 +9,15 @@
 ### User Story 1.1: Initialize Rust Workspace
 **As a developer**, I want a properly configured Rust workspace so that I can start implementing the core simulation engine.
 
-- [ ] **Task 1.1.1**: Create Rust workspace structure with `narket-core` crate
-  - Initialize `Cargo.toml` workspace file
-  - Create `narket-core/` directory with `Cargo.toml`
-  - Set up basic dependencies: `rand`, `serde`, `ordered-float`
-  - Configure workspace members
+- [X] **Task 1.1.1**: Create Rust workspace structure with `narket-core` crate
+  - Completed by: AI Assistant (2025-10-31)
+  - Branch: feature/E01-US1.1-T1.1.1-rust-workspace
+  - DPE: dpe/DPE_20251031_E01_US1.1_T1.1.1_rust-workspace-init.md
+  - ✅ Initialize `Cargo.toml` workspace file
+  - ✅ Create `narket-core/` directory with `Cargo.toml`
+  - ✅ Set up basic dependencies: `rand`, `serde`, `ordered-float`
+  - ✅ Configure workspace members
+  - ✅ Verified clean build with no errors or warnings
 
 - [ ] **Task 1.1.2**: Set up development tooling and CI configuration
   - Add `rustfmt.toml` for code formatting

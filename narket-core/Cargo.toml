@@ -1,0 +1,14 @@
+[package]
+name = "narket-core"
+version = "0.1.0"
+edition = "2021"
+authors = ["Narket Contributors"]
+description = "Core simulation engine for agent-based market modeling"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/rcalsaverini/narket"
+
+[dependencies]
+rand = { workspace = true }
+serde = { workspace = true }
+ordered-float = { workspace = true }
+
