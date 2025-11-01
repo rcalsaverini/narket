@@ -91,6 +91,255 @@ pub struct TimeStep(pub u64);
 #[derive(Debug, Clone, Copy, Hash, Eq, PartialEq)]
 pub struct AssetId(pub u32);
 
+// ============================================================================
+// Order and Trade Types
+// ============================================================================
+
+/// Unique identifier for an order in the market.
+///
+/// Using `u64` provides platform-independent identifiers with sufficient range
+/// for any realistic number of orders.
+///
+/// # Examples
+///
+/// ```
+/// use narket_core::types::OrderId;
+///
+/// let order_id = OrderId(123);
+/// println!("Order {}", order_id.0);
+/// ```
+#[derive(Debug, Clone, Copy, Hash, Eq, PartialEq)]
+pub struct OrderId(pub u64);
+
+/// Error type for Price validation.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum PriceError {
+    /// Price is not a finite number (NaN or infinity).
+    NotFinite,
+    /// Price is not positive (zero or negative).
+    NotPositive,
+}
+
+impl std::fmt::Display for PriceError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            PriceError::NotFinite => write!(f, "Price must be a finite number"),
+            PriceError::NotPositive => write!(f, "Price must be positive"),
+        }
+    }
+}
+
+impl std::error::Error for PriceError {}
+
+/// Represents a price, guaranteed to be positive and finite.
+///
+/// Prices must be strictly positive (> 0.0) and finite (not NaN or infinity).
+/// The inner value is private to maintain this invariant.
+///
+/// # Examples
+///
+/// ```
+/// use narket_core::types::Price;
+///
+/// // Valid price
+/// let price = Price::new(100.5).unwrap();
+/// assert_eq!(price.value(), 100.5);
+///
+/// // Invalid prices
+/// assert!(Price::new(-10.0).is_err());
+/// assert!(Price::new(0.0).is_err());
+/// assert!(Price::new(f64::NAN).is_err());
+/// assert!(Price::new(f64::INFINITY).is_err());
+/// ```
+#[derive(Debug, Clone, Copy, PartialEq, PartialOrd)]
+pub struct Price(f64);
+
+impl Price {
+    /// Creates a new Price if the value is positive and finite.
+    ///
+    /// # Errors
+    ///
+    /// Returns `PriceError::NotFinite` if value is NaN or infinite.
+    /// Returns `PriceError::NotPositive` if value is zero or negative.
+    pub fn new(value: f64) -> Result<Self, PriceError> {
+        if !value.is_finite() {
+            return Err(PriceError::NotFinite);
+        }
+        if value <= 0.0 {
+            return Err(PriceError::NotPositive);
+        }
+        Ok(Price(value))
+    }
+
+    /// Returns the inner value of the price.
+    pub fn value(&self) -> f64 {
+        self.0
+    }
+}
+
+/// Error type for Quantity validation.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum QuantityError {
+    /// Quantity is not a finite number (NaN or infinity).
+    NotFinite,
+    /// Quantity is not positive (zero or negative).
+    NotPositive,
+}
+
+impl std::fmt::Display for QuantityError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            QuantityError::NotFinite => write!(f, "Quantity must be a finite number"),
+            QuantityError::NotPositive => write!(f, "Quantity must be positive"),
+        }
+    }
+}
+
+impl std::error::Error for QuantityError {}
+
+/// Represents a quantity, guaranteed to be positive and finite.
+///
+/// Quantities must be strictly positive (> 0.0) and finite (not NaN or infinity).
+/// The inner value is private to maintain this invariant.
+///
+/// # Examples
+///
+/// ```
+/// use narket_core::types::Quantity;
+///
+/// // Valid quantity
+/// let qty = Quantity::new(10.5).unwrap();
+/// assert_eq!(qty.value(), 10.5);
+///
+/// // Invalid quantities
+/// assert!(Quantity::new(-5.0).is_err());
+/// assert!(Quantity::new(0.0).is_err());
+/// assert!(Quantity::new(f64::NAN).is_err());
+/// ```
+#[derive(Debug, Clone, Copy, PartialEq, PartialOrd)]
+pub struct Quantity(f64);
+
+impl Quantity {
+    /// Creates a new Quantity if the value is positive and finite.
+    ///
+    /// # Errors
+    ///
+    /// Returns `QuantityError::NotFinite` if value is NaN or infinite.
+    /// Returns `QuantityError::NotPositive` if value is zero or negative.
+    pub fn new(value: f64) -> Result<Self, QuantityError> {
+        if !value.is_finite() {
+            return Err(QuantityError::NotFinite);
+        }
+        if value <= 0.0 {
+            return Err(QuantityError::NotPositive);
+        }
+        Ok(Quantity(value))
+    }
+
+    /// Returns the inner value of the quantity.
+    pub fn value(&self) -> f64 {
+        self.0
+    }
+}
+
+/// Side of an order: Buy or Sell.
+///
+/// # Examples
+///
+/// ```
+/// use narket_core::types::OrderSide;
+///
+/// let buy = OrderSide::Buy;
+/// let sell = OrderSide::Sell;
+/// assert_ne!(buy, sell);
+/// ```
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum OrderSide {
+    /// A buy order (bid).
+    Buy,
+    /// A sell order (ask).
+    Sell,
+}
+
+/// Represents a market order.
+///
+/// Orders contain all information needed for matching and execution.
+/// All fields are public for easy access.
+///
+/// # Examples
+///
+/// ```
+/// use narket_core::types::{Order, OrderId, OrderSide, AgentId, AssetId, Price, Quantity, TimeStep};
+///
+/// let order = Order {
+///     id: OrderId(1),
+///     agent_id: AgentId(42),
+///     asset_id: AssetId(1),
+///     side: OrderSide::Buy,
+///     quantity: Quantity::new(10.0).unwrap(),
+///     price: Price::new(100.0).unwrap(),
+///     timestamp: TimeStep(0),
+/// };
+///
+/// assert_eq!(order.id, OrderId(1));
+/// assert_eq!(order.side, OrderSide::Buy);
+/// ```
+#[derive(Debug, Clone, PartialEq)]
+pub struct Order {
+    /// Unique identifier for this order.
+    pub id: OrderId,
+    /// Agent who placed the order.
+    pub agent_id: AgentId,
+    /// Asset being traded.
+    pub asset_id: AssetId,
+    /// Buy or Sell.
+    pub side: OrderSide,
+    /// Quantity to trade.
+    pub quantity: Quantity,
+    /// Price per unit.
+    pub price: Price,
+    /// When the order was placed.
+    pub timestamp: TimeStep,
+}
+
+/// Represents an executed trade.
+///
+/// Trades are immutable records of order matches and executions.
+/// All fields are public for easy access.
+///
+/// # Examples
+///
+/// ```
+/// use narket_core::types::{Trade, AgentId, AssetId, Price, Quantity, TimeStep};
+///
+/// let trade = Trade {
+///     buyer_id: AgentId(1),
+///     seller_id: AgentId(2),
+///     asset_id: AssetId(1),
+///     quantity: Quantity::new(5.0).unwrap(),
+///     price: Price::new(100.0).unwrap(),
+///     timestamp: TimeStep(10),
+/// };
+///
+/// assert_eq!(trade.buyer_id, AgentId(1));
+/// assert_eq!(trade.seller_id, AgentId(2));
+/// ```
+#[derive(Debug, Clone, PartialEq)]
+pub struct Trade {
+    /// Agent who bought.
+    pub buyer_id: AgentId,
+    /// Agent who sold.
+    pub seller_id: AgentId,
+    /// Asset that was traded.
+    pub asset_id: AssetId,
+    /// Quantity traded.
+    pub quantity: Quantity,
+    /// Price per unit.
+    pub price: Price,
+    /// When the trade was executed.
+    pub timestamp: TimeStep,
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -221,5 +470,279 @@ mod tests {
         assert_eq!(agent_max.0, usize::MAX);
         assert_eq!(time_max.0, u64::MAX);
         assert_eq!(asset_max.0, u32::MAX);
+    }
+
+    // OrderId tests
+    #[test]
+    fn test_order_id_equality() {
+        let id1 = OrderId(1);
+        let id2 = OrderId(1);
+        let id3 = OrderId(2);
+
+        assert_eq!(id1, id2);
+        assert_ne!(id1, id3);
+    }
+
+    #[test]
+    fn test_order_id_hash() {
+        let mut map = HashMap::new();
+        map.insert(OrderId(1), "order1");
+        map.insert(OrderId(2), "order2");
+
+        assert_eq!(map.get(&OrderId(1)), Some(&"order1"));
+        assert_eq!(map.get(&OrderId(2)), Some(&"order2"));
+    }
+
+    #[test]
+    fn test_order_id_copy() {
+        let id1 = OrderId(100);
+        let id2 = id1;
+        assert_eq!(id1, id2);
+        assert_eq!(id1.0, 100);
+    }
+
+    // Price tests
+    #[test]
+    fn test_price_valid() {
+        let price = Price::new(100.0).unwrap();
+        assert_eq!(price.value(), 100.0);
+
+        let price2 = Price::new(0.001).unwrap();
+        assert_eq!(price2.value(), 0.001);
+
+        let price3 = Price::new(1e10).unwrap();
+        assert_eq!(price3.value(), 1e10);
+    }
+
+    #[test]
+    fn test_price_negative() {
+        assert_eq!(Price::new(-10.0), Err(PriceError::NotPositive));
+        assert_eq!(Price::new(-0.001), Err(PriceError::NotPositive));
+    }
+
+    #[test]
+    fn test_price_zero() {
+        assert_eq!(Price::new(0.0), Err(PriceError::NotPositive));
+    }
+
+    #[test]
+    fn test_price_nan() {
+        assert_eq!(Price::new(f64::NAN), Err(PriceError::NotFinite));
+    }
+
+    #[test]
+    fn test_price_infinity() {
+        assert_eq!(Price::new(f64::INFINITY), Err(PriceError::NotFinite));
+        assert_eq!(Price::new(f64::NEG_INFINITY), Err(PriceError::NotFinite));
+    }
+
+    #[test]
+    fn test_price_comparison() {
+        let p1 = Price::new(10.0).unwrap();
+        let p2 = Price::new(20.0).unwrap();
+        let p3 = Price::new(10.0).unwrap();
+
+        assert!(p1 < p2);
+        assert!(p2 > p1);
+        assert_eq!(p1, p3);
+    }
+
+    #[test]
+    fn test_price_value_access() {
+        let price = Price::new(123.45).unwrap();
+        assert_eq!(price.value(), 123.45);
+    }
+
+    // Quantity tests
+    #[test]
+    fn test_quantity_valid() {
+        let qty = Quantity::new(10.0).unwrap();
+        assert_eq!(qty.value(), 10.0);
+
+        let qty2 = Quantity::new(0.5).unwrap();
+        assert_eq!(qty2.value(), 0.5);
+    }
+
+    #[test]
+    fn test_quantity_negative() {
+        assert_eq!(Quantity::new(-5.0), Err(QuantityError::NotPositive));
+    }
+
+    #[test]
+    fn test_quantity_zero() {
+        assert_eq!(Quantity::new(0.0), Err(QuantityError::NotPositive));
+    }
+
+    #[test]
+    fn test_quantity_nan() {
+        assert_eq!(Quantity::new(f64::NAN), Err(QuantityError::NotFinite));
+    }
+
+    #[test]
+    fn test_quantity_infinity() {
+        assert_eq!(Quantity::new(f64::INFINITY), Err(QuantityError::NotFinite));
+    }
+
+    #[test]
+    fn test_quantity_comparison() {
+        let q1 = Quantity::new(5.0).unwrap();
+        let q2 = Quantity::new(10.0).unwrap();
+
+        assert!(q1 < q2);
+        assert!(q2 > q1);
+    }
+
+    // OrderSide tests
+    #[test]
+    fn test_order_side_equality() {
+        let buy1 = OrderSide::Buy;
+        let buy2 = OrderSide::Buy;
+        let sell = OrderSide::Sell;
+
+        assert_eq!(buy1, buy2);
+        assert_ne!(buy1, sell);
+    }
+
+    #[test]
+    fn test_order_side_hash() {
+        let mut map = HashMap::new();
+        map.insert(OrderSide::Buy, "bids");
+        map.insert(OrderSide::Sell, "asks");
+
+        assert_eq!(map.get(&OrderSide::Buy), Some(&"bids"));
+        assert_eq!(map.get(&OrderSide::Sell), Some(&"asks"));
+    }
+
+    // Order tests
+    #[test]
+    fn test_order_creation() {
+        let order = Order {
+            id: OrderId(1),
+            agent_id: AgentId(42),
+            asset_id: AssetId(1),
+            side: OrderSide::Buy,
+            quantity: Quantity::new(10.0).unwrap(),
+            price: Price::new(100.0).unwrap(),
+            timestamp: TimeStep(0),
+        };
+
+        assert_eq!(order.id, OrderId(1));
+        assert_eq!(order.agent_id, AgentId(42));
+        assert_eq!(order.asset_id, AssetId(1));
+        assert_eq!(order.side, OrderSide::Buy);
+        assert_eq!(order.quantity.value(), 10.0);
+        assert_eq!(order.price.value(), 100.0);
+        assert_eq!(order.timestamp, TimeStep(0));
+    }
+
+    #[test]
+    fn test_order_fields_access() {
+        let order = Order {
+            id: OrderId(123),
+            agent_id: AgentId(1),
+            asset_id: AssetId(2),
+            side: OrderSide::Sell,
+            quantity: Quantity::new(5.0).unwrap(),
+            price: Price::new(50.0).unwrap(),
+            timestamp: TimeStep(100),
+        };
+
+        // All fields are public and accessible
+        assert_eq!(order.id.0, 123);
+        assert_eq!(order.agent_id.0, 1);
+        assert_eq!(order.asset_id.0, 2);
+        assert_eq!(order.quantity.value(), 5.0);
+        assert_eq!(order.price.value(), 50.0);
+        assert_eq!(order.timestamp.0, 100);
+    }
+
+    #[test]
+    fn test_order_clone() {
+        let order1 = Order {
+            id: OrderId(1),
+            agent_id: AgentId(1),
+            asset_id: AssetId(1),
+            side: OrderSide::Buy,
+            quantity: Quantity::new(10.0).unwrap(),
+            price: Price::new(100.0).unwrap(),
+            timestamp: TimeStep(0),
+        };
+
+        let order2 = order1.clone();
+        assert_eq!(order1, order2);
+    }
+
+    // Trade tests
+    #[test]
+    fn test_trade_creation() {
+        let trade = Trade {
+            buyer_id: AgentId(1),
+            seller_id: AgentId(2),
+            asset_id: AssetId(1),
+            quantity: Quantity::new(5.0).unwrap(),
+            price: Price::new(100.0).unwrap(),
+            timestamp: TimeStep(10),
+        };
+
+        assert_eq!(trade.buyer_id, AgentId(1));
+        assert_eq!(trade.seller_id, AgentId(2));
+        assert_eq!(trade.asset_id, AssetId(1));
+        assert_eq!(trade.quantity.value(), 5.0);
+        assert_eq!(trade.price.value(), 100.0);
+        assert_eq!(trade.timestamp, TimeStep(10));
+    }
+
+    #[test]
+    fn test_trade_fields_access() {
+        let trade = Trade {
+            buyer_id: AgentId(10),
+            seller_id: AgentId(20),
+            asset_id: AssetId(3),
+            quantity: Quantity::new(7.5).unwrap(),
+            price: Price::new(125.0).unwrap(),
+            timestamp: TimeStep(50),
+        };
+
+        // All fields are public and accessible
+        assert_eq!(trade.buyer_id.0, 10);
+        assert_eq!(trade.seller_id.0, 20);
+        assert_eq!(trade.asset_id.0, 3);
+        assert_eq!(trade.quantity.value(), 7.5);
+        assert_eq!(trade.price.value(), 125.0);
+        assert_eq!(trade.timestamp.0, 50);
+    }
+
+    #[test]
+    fn test_trade_clone() {
+        let trade1 = Trade {
+            buyer_id: AgentId(1),
+            seller_id: AgentId(2),
+            asset_id: AssetId(1),
+            quantity: Quantity::new(5.0).unwrap(),
+            price: Price::new(100.0).unwrap(),
+            timestamp: TimeStep(10),
+        };
+
+        let trade2 = trade1.clone();
+        assert_eq!(trade1, trade2);
+    }
+
+    // Error display tests
+    #[test]
+    fn test_price_error_display() {
+        let err1 = PriceError::NotFinite;
+        let err2 = PriceError::NotPositive;
+
+        assert_eq!(format!("{}", err1), "Price must be a finite number");
+        assert_eq!(format!("{}", err2), "Price must be positive");
+    }
+
+    #[test]
+    fn test_quantity_error_display() {
+        let err1 = QuantityError::NotFinite;
+        let err2 = QuantityError::NotPositive;
+
+        assert_eq!(format!("{}", err1), "Quantity must be a finite number");
+        assert_eq!(format!("{}", err2), "Quantity must be positive");
     }
 }
