@@ -33,6 +33,8 @@
 //! assert!(t1 < t2);
 //! ```
 
+use serde::{Deserialize, Serialize};
+
 /// Unique identifier for an agent in the simulation.
 ///
 /// This is a newtype wrapper around `usize` to provide type safety and prevent
@@ -52,7 +54,7 @@
 /// let mut agents: HashMap<AgentId, String> = HashMap::new();
 /// agents.insert(agent_id, "Alice".to_string());
 /// ```
-#[derive(Debug, Clone, Copy, Hash, Eq, PartialEq)]
+#[derive(Debug, Clone, Copy, Hash, Eq, PartialEq, Serialize, Deserialize)]
 pub struct AgentId(pub usize);
 
 /// Represents a discrete time step in the simulation.
@@ -72,7 +74,7 @@ pub struct AgentId(pub usize);
 /// // Access the inner value
 /// println!("Current time: {}", t1.0);
 /// ```
-#[derive(Debug, Clone, Copy, Hash, Eq, PartialEq, Ord, PartialOrd)]
+#[derive(Debug, Clone, Copy, Hash, Eq, PartialEq, Ord, PartialOrd, Serialize, Deserialize)]
 pub struct TimeStep(pub u64);
 
 /// Unique identifier for a tradeable asset.
@@ -88,7 +90,7 @@ pub struct TimeStep(pub u64);
 /// let asset = AssetId(1); // Asset 1
 /// println!("Trading asset {}", asset.0);
 /// ```
-#[derive(Debug, Clone, Copy, Hash, Eq, PartialEq)]
+#[derive(Debug, Clone, Copy, Hash, Eq, PartialEq, Serialize, Deserialize)]
 pub struct AssetId(pub u32);
 
 // ============================================================================
@@ -108,7 +110,7 @@ pub struct AssetId(pub u32);
 /// let order_id = OrderId(123);
 /// println!("Order {}", order_id.0);
 /// ```
-#[derive(Debug, Clone, Copy, Hash, Eq, PartialEq)]
+#[derive(Debug, Clone, Copy, Hash, Eq, PartialEq, Serialize, Deserialize)]
 pub struct OrderId(pub u64);
 
 /// Error type for Price validation.
@@ -151,7 +153,7 @@ impl std::error::Error for PriceError {}
 /// assert!(Price::new(f64::NAN).is_err());
 /// assert!(Price::new(f64::INFINITY).is_err());
 /// ```
-#[derive(Debug, Clone, Copy, PartialEq, PartialOrd)]
+#[derive(Debug, Clone, Copy, PartialEq, PartialOrd, Serialize, Deserialize)]
 pub struct Price(f64);
 
 impl Price {
@@ -216,7 +218,7 @@ impl std::error::Error for QuantityError {}
 /// assert!(Quantity::new(0.0).is_err());
 /// assert!(Quantity::new(f64::NAN).is_err());
 /// ```
-#[derive(Debug, Clone, Copy, PartialEq, PartialOrd)]
+#[derive(Debug, Clone, Copy, PartialEq, PartialOrd, Serialize, Deserialize)]
 pub struct Quantity(f64);
 
 impl Quantity {
@@ -253,7 +255,7 @@ impl Quantity {
 /// let sell = OrderSide::Sell;
 /// assert_ne!(buy, sell);
 /// ```
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum OrderSide {
     /// A buy order (bid).
     Buy,
@@ -284,7 +286,7 @@ pub enum OrderSide {
 /// assert_eq!(order.id, OrderId(1));
 /// assert_eq!(order.side, OrderSide::Buy);
 /// ```
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Order {
     /// Unique identifier for this order.
     pub id: OrderId,
@@ -324,7 +326,7 @@ pub struct Order {
 /// assert_eq!(trade.buyer_id, AgentId(1));
 /// assert_eq!(trade.seller_id, AgentId(2));
 /// ```
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Trade {
     /// Agent who bought.
     pub buyer_id: AgentId,
@@ -338,6 +340,58 @@ pub struct Trade {
     pub price: Price,
     /// When the trade was executed.
     pub timestamp: TimeStep,
+}
+
+// ============================================================================
+// Observation and Outcome Types
+// ============================================================================
+
+/// Represents what an agent observes at a given time step.
+///
+/// This struct encapsulates all information available to an agent, including
+/// market data, public states of other agents, and messages.
+///
+/// The generic parameters allow for flexible market observables and agent states.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Observation<M, P> {
+    /// Current time step.
+    pub time: TimeStep,
+    /// Observables from the market (e.g., prices, order book depth).
+    pub market_observables: M,
+    /// Public states of other agents (e.g., visible actions, reputation).
+    pub public_states: Vec<(AgentId, P)>,
+    // messages: Vec<Message>, // TODO: Add when Message type is defined
+}
+
+/// Represents the outcome of an agent's action.
+///
+/// This enum covers all possible results of an action, including market
+/// interactions, direct agent interactions, and errors.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub enum ActionOutcome {
+    /// Outcome of a market-mediated action.
+    Market(MarketOutcome),
+    // Direct(DirectOutcome), // TODO: Add when Direct interactions are defined
+    /// No outcome or action was a no-op.
+    None,
+}
+
+/// Specific outcomes from market interactions.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub enum MarketOutcome {
+    /// A trade was executed.
+    TradeExecuted {
+        /// Price at which the trade occurred.
+        price: f64,
+        /// Quantity traded.
+        quantity: f64,
+        /// ID of the counterparty (if known/public).
+        counterparty: Option<AgentId>,
+    },
+    /// An order was accepted by the market.
+    OrderAccepted(OrderId),
+    /// An order was rejected by the market.
+    OrderRejected(String),
 }
 
 #[cfg(test)]
@@ -744,5 +798,75 @@ mod tests {
 
         assert_eq!(format!("{}", err1), "Quantity must be a finite number");
         assert_eq!(format!("{}", err2), "Quantity must be positive");
+    }
+
+    // Observation and Outcome tests
+    #[test]
+    fn test_observation_creation() {
+        let obs = Observation {
+            time: TimeStep(10),
+            market_observables: "MarketData".to_string(),
+            public_states: vec![(AgentId(1), "AgentState".to_string())],
+        };
+
+        assert_eq!(obs.time, TimeStep(10));
+        assert_eq!(obs.market_observables, "MarketData");
+        assert_eq!(obs.public_states.len(), 1);
+    }
+
+    #[test]
+    fn test_observation_serialization() {
+        let obs: Observation<f64, String> = Observation {
+            time: TimeStep(10),
+            market_observables: 100.0,
+            public_states: vec![],
+        };
+
+        let json = serde_json::to_string(&obs).unwrap();
+        let deserialized: Observation<f64, String> = serde_json::from_str(&json).unwrap();
+
+        assert_eq!(deserialized.time, TimeStep(10));
+        assert_eq!(deserialized.market_observables, 100.0);
+    }
+
+    #[test]
+    fn test_action_outcome_variants() {
+        let market_outcome = ActionOutcome::Market(MarketOutcome::OrderAccepted(OrderId(1)));
+        let none_outcome = ActionOutcome::None;
+
+        match market_outcome {
+            ActionOutcome::Market(MarketOutcome::OrderAccepted(id)) => assert_eq!(id, OrderId(1)),
+            _ => panic!("Wrong variant"),
+        }
+
+        match none_outcome {
+            ActionOutcome::None => (),
+            _ => panic!("Wrong variant"),
+        }
+    }
+
+    #[test]
+    fn test_market_outcome_serialization() {
+        let outcome = MarketOutcome::TradeExecuted {
+            price: 100.0,
+            quantity: 10.0,
+            counterparty: Some(AgentId(2)),
+        };
+
+        let json = serde_json::to_string(&outcome).unwrap();
+        let deserialized: MarketOutcome = serde_json::from_str(&json).unwrap();
+
+        match deserialized {
+            MarketOutcome::TradeExecuted {
+                price,
+                quantity,
+                counterparty,
+            } => {
+                assert_eq!(price, 100.0);
+                assert_eq!(quantity, 10.0);
+                assert_eq!(counterparty, Some(AgentId(2)));
+            }
+            _ => panic!("Wrong variant"),
+        }
     }
 }
