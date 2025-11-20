@@ -33,6 +33,7 @@
 
 // Core modules
 pub mod agent;
+/// Market mechanisms and order book.
 pub mod market;
 pub mod simulation;
 pub mod types;
