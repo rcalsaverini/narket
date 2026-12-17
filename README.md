@@ -30,3 +30,7 @@ cargo test --workspace
 ```
 
 See [TODO.md](TODO.md), [architecture specification](docs/architecture/ARCHITECTURE_SPEC.md) and [ABM research notes](docs/architecture/ABM_RESEARCH.md) for the planned system. The earlier [Toymarket.rs](https://github.com/rcalsaverini/toymarket.rs) project contains a smaller implemented market experiment.
+
+## License
+
+The original software is dual-licensed, at your option, under the [MIT License](LICENSE-MIT) or the [Apache License 2.0](LICENSE-APACHE), matching the license declaration in narket-core/Cargo.toml.
